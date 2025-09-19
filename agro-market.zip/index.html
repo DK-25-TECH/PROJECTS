@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGRODEALS - INDIA'S #1 AGRO MARKETPLACE</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>AGRODEALS</h1>
+                    <span>FRESH & ORGANIC</span>
+                </div>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <a href="#" onclick="showHome()">HOME</a>
+                    <a href="#" onclick="showProducts()">PRODUCTS</a>
+                    <a href="#" onclick="showFarmers()">FARMERS</a>
+                    <a href="#" onclick="showOrders()">ORDERS</a>
+                    <a href="#" onclick="showProfile()">PROFILE</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="SEARCH FRESH PRODUCTS..." class="search-input">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="user-actions">
+                        <button class="action-btn cart-btn" onclick="showCart()" title="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </button>
+                        <button class="action-btn wishlist-btn" onclick="showWishlist()" title="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="wishlist-count" id="wishlistCount">0</span>
+                        </button>
+                        <div class="user-menu">
+                            <button class="user-btn" onclick="toggleUserMenu()">
+                                <i class="fas fa-user"></i>
+                                <span id="currentUser">GUEST</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="user-dropdown" id="userDropdown">
+                                <a href="#" onclick="showLogin()">LOGIN</a>
+                                <a href="#" onclick="showAdminDashboard()">ADMIN</a>
+                                <a href="#" onclick="showFarmerPortal()">FARMER</a>
+                                <a href="#" onclick="logout()">LOGOUT</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="homePage" class="page active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h2>FRESH FROM FARM TO YOUR DOORSTEP</h2>
+                            <p>GET THE FINEST ORGANIC VEGETABLES & FRUITS DIRECTLY FROM LOCAL FARMERS</p>
+                            <div class="hero-features">
+                                <div class="feature">
+                                    <i class="fas fa-truck"></i>
+                                    <span>FREE DELIVERY</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>100% ORGANIC</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-clock"></i>
+                                    <span>SAME DAY DELIVERY</span>
+                                </div>
+                            </div>
+                            <button class="cta-btn" onclick="showProducts()">SHOP NOW</button>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://pplx-res.cloudinary.com/image/upload/v1755362173/pplx_project_search_images/f4860929e1b7560e43ff0c9cd77449ea33080f98.png" alt="Fresh Organic Produce" onerror="this.src='https://via.placeholder.com/600x400/4CAF50/FFFFFF?text=FRESH+ORGANIC+PRODUCE'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div class="categories-section">
+                <div class="container">
+                    <h3>SHOP BY CATEGORIES</h3>
+                    <div class="categories-grid" id="categoriesGrid">
+                        <!-- Categories will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Products -->
+            <div class="featured-section">
+                <div class="container">
+                    <h3>FEATURED PRODUCTS</h3>
+                    <div class="products-grid" id="featuredProducts">
+                        <!-- Products will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offers Section -->
+            <div class="offers-section">
+                <div class="container">
+                    <h3>SPECIAL OFFERS</h3>
+                    <div class="offers-grid" id="offersGrid">
+                        <!-- Offers will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Page -->
+        <section id="productsPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>ALL PRODUCTS</h2>
+                    <div class="filters">
+                        <select id="categoryFilter" class="form-control">
+                            <option value="">ALL CATEGORIES</option>
+                            <option value="vegetables">VEGETABLES</option>
+                            <option value="fruits">FRUITS</option>
+                            <option value="organic">ORGANIC</option>
+                        </select>
+                        <select id="sortFilter" class="form-control">
+                            <option value="name">SORT BY NAME</option>
+                            <option value="price">SORT BY PRICE</option>
+                            <option value="rating">SORT BY RATING</option>
+                            <option value="expiry">SORT BY EXPIRY</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="products-grid" id="allProducts">
+                    <!-- Products will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="loginPage" class="page">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-form">
+                        <h2>LOGIN TO AGRODEALS</h2>
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label class="form-label">EMAIL</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">PASSWORD</label>
+                                <input type="password" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">LOGIN AS</label>
+                                <select class="form-control" id="userRole">
+                                    <option value="customer">CUSTOMER</option>
+                                    <option value="farmer">FARMER</option>
+                                    <option value="admin">ADMIN</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--full-width">LOGIN</button>
+                        </form>
+                        <p>DON'T HAVE AN ACCOUNT? <a href="#" onclick="showSignup()">SIGN UP</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="adminPage" class="page">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>ADMIN DASHBOARD</h2>
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <h4>TOTAL FARMERS</h4>
+                            <span id="totalFarmers">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>TOTAL PRODUCTS</h4>
+                            <span id="totalProducts">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>TOTAL ORDERS</h4>
+                            <span id="totalOrders">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>REVENUE</h4>
+                            <span id="totalRevenue">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="showAdminTab('farmers')">MANAGE FARMERS</button>
+                    <button class="tab-btn" onclick="showAdminTab('products')">MANAGE PRODUCTS</button>
+                    <button class="tab-btn" onclick="showAdminTab('orders')">MANAGE ORDERS</button>
+                </div>
+
+                <div id="farmersTab" class="admin-tab-content active">
+                    <div class="tab-header">
+                        <h3>FARMERS MANAGEMENT</h3>
+                        <button class="btn btn--primary" onclick="showAddFarmerModal()">ADD FARMER</button>
+                    </div>
+                    <div class="farmers-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>LOCATION</th>
+                                    <th>PHONE</th>
+                                    <th>CROPS</th>
+                                    <th>RATING</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="farmersTableBody">
+                                <!-- Farmers will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="productsTab" class="admin-tab-content">
+                    <div class="tab-header">
+                        <h3>PRODUCTS MANAGEMENT</h3>
+                        <button class="btn btn--primary" onclick="showAddProductModal()">ADD PRODUCT</button>
+                    </div>
+                    <div class="products-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>CATEGORY</th>
+                                    <th>PRICE</th>
+                                    <th>STOCK</th>
+                                    <th>FARMER</th>
+                                    <th>EXPIRY</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <!-- Products will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="ordersTab" class="admin-tab-content">
+                    <div class="tab-header">
+                        <h3>ORDERS MANAGEMENT</h3>
+                    </div>
+                    <div class="orders-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ORDER ID</th>
+                                    <th>CUSTOMER</th>
+                                    <th>ITEMS</th>
+                                    <th>TOTAL</th>
+                                    <th>STATUS</th>
+                                    <th>DATE</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- Orders will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Farmer Portal -->
+        <section id="farmerPage" class="page">
+            <div class="container">
+                <div class="farmer-header">
+                    <h2>FARMER PORTAL</h2>
+                    <div class="farmer-stats">
+                        <div class="stat-card">
+                            <h4>MY PRODUCTS</h4>
+                            <span id="farmerProducts">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>TOTAL EARNINGS</h4>
+                            <span id="farmerEarnings">₹0</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>ORDERS RECEIVED</h4>
+                            <span id="farmerOrders">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="farmer-actions">
+                    <button class="btn btn--primary" onclick="showAddProductModal()">ADD NEW PRODUCT</button>
+                    <button class="btn btn--secondary" onclick="showFarmerProfile()">UPDATE PROFILE</button>
+                </div>
+
+                <div class="farmer-products">
+                    <h3>MY PRODUCTS</h3>
+                    <div class="products-grid" id="farmerProductsGrid">
+                        <!-- Farmer products will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cartPage" class="page">
+            <div class="container">
+                <h2>SHOPPING CART</h2>
+                <div class="cart-content">
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be populated by JavaScript -->
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-card">
+                            <h3>ORDER SUMMARY</h3>
+                            <div class="summary-row">
+                                <span>SUBTOTAL</span>
+                                <span id="cartSubtotal">₹0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>DISCOUNT</span>
+                                <span id="cartDiscount">₹0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>DELIVERY</span>
+                                <span>FREE</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>TOTAL</span>
+                                <span id="cartTotal">₹0</span>
+                            </div>
+                            <div class="redeem-section">
+                                <input type="text" id="redeemCode" placeholder="ENTER REDEEM CODE" class="form-control">
+                                <button class="btn btn--secondary" onclick="applyRedeemCode()">APPLY</button>
+                            </div>
+                            <button class="btn btn--primary btn--full-width" onclick="proceedToCheckout()">PROCEED TO CHECKOUT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Page -->
+        <section id="checkoutPage" class="page">
+            <div class="container">
+                <h2>CHECKOUT</h2>
+                <div class="checkout-content">
+                    <div class="checkout-form">
+                        <div class="address-section">
+                            <h3>DELIVERY ADDRESS</h3>
+                            <form id="addressForm">
+                                <div class="form-group">
+                                    <label class="form-label">FULL NAME</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">PHONE NUMBER</label>
+                                    <input type="tel" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">COMPLETE ADDRESS</label>
+                                    <textarea class="form-control" rows="3" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">PINCODE</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="payment-section">
+                            <h3>PAYMENT METHOD</h3>
+                            <div class="payment-methods" id="paymentMethods">
+                                <!-- Payment methods will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-summary">
+                        <div class="summary-card">
+                            <h3>ORDER DETAILS</h3>
+                            <div id="checkoutItems">
+                                <!-- Checkout items will be populated by JavaScript -->
+                            </div>
+                            <div class="summary-total">
+                                <span>TOTAL AMOUNT</span>
+                                <span id="checkoutTotal">₹0</span>
+                            </div>
+                            <button class="btn btn--primary btn--full-width" onclick="placeOrder()">PLACE ORDER</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Page -->
+        <section id="ordersPage" class="page">
+            <div class="container">
+                <h2>MY ORDERS</h2>
+                <div class="orders-list" id="ordersList">
+                    <!-- Orders will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Add Farmer Modal -->
+    <div id="addFarmerModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ADD NEW FARMER</h3>
+                <button class="modal-close" onclick="closeModal('addFarmerModal')">&times;</button>
+            </div>
+            <form id="addFarmerForm">
+                <div class="form-group">
+                    <label class="form-label">FARMER NAME</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">LOCATION</label>
+                    <input type="text" name="location" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">PHONE NUMBER</label>
+                    <input type="tel" name="phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">EMAIL</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">CROPS (COMMA SEPARATED)</label>
+                    <input type="text" name="crops" class="form-control" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn--secondary" onclick="closeModal('addFarmerModal')">CANCEL</button>
+                    <button type="submit" class="btn btn--primary">ADD FARMER</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ADD NEW PRODUCT</h3>
+                <button class="modal-close" onclick="closeModal('addProductModal')">&times;</button>
+            </div>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label class="form-label">PRODUCT NAME</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">CATEGORY</label>
+                    <select name="category" class="form-control" required>
+                        <option value="vegetables">VEGETABLES</option>
+                        <option value="fruits">FRUITS</option>
+                        <option value="organic">ORGANIC</option>
+                        <option value="herbs">HERBS & SPICES</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">PRICE (₹)</label>
+                    <input type="number" name="price" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">STOCK QUANTITY</label>
+                    <input type="number" name="stock" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">UNIT</label>
+                    <select name="unit" class="form-control" required>
+                        <option value="kg">KG</option>
+                        <option value="dozen">DOZEN</option>
+                        <option value="bundle">BUNDLE</option>
+                        <option value="piece">PIECE</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">EXPIRY DATE</label>
+                    <input type="date" name="expiryDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">IMAGE URL</label>
+                    <input type="url" name="image" class="form-control" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn--secondary" onclick="closeModal('addProductModal')">CANCEL</button>
+                    <button type="submit" class="btn btn--primary">ADD PRODUCT</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>PAYMENT GATEWAY</h3>
+                <button class="modal-close" onclick="closeModal('paymentModal')">&times;</button>
+            </div>
+            <div class="payment-content">
+                <div id="upiPayment" class="payment-method-content">
+                    <h4>UPI PAYMENT</h4>
+                    <div class="upi-options">
+                        <div class="form-group">
+                            <label class="form-label">ENTER UPI ID</label>
+                            <input type="text" id="upiId" class="form-control" placeholder="yourname@paytm">
+                        </div>
+                        <div class="qr-section">
+                            <p>OR SCAN QR CODE</p>
+                            <div class="qr-placeholder">
+                                <i class="fas fa-qrcode"></i>
+                                <p>QR CODE FOR PAYMENT</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn--primary btn--full-width" onclick="processUPIPayment()">PAY NOW</button>
+                </div>
+                
+                <div id="cardPayment" class="payment-method-content hidden">
+                    <h4>CARD PAYMENT</h4>
+                    <div class="form-group">
+                        <label class="form-label">CARD NUMBER</label>
+                        <input type="text" class="form-control" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">EXPIRY</label>
+                            <input type="text" class="form-control" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">CVV</label>
+                            <input type="text" class="form-control" placeholder="123">
+                        </div>
+                    </div>
+                    <button class="btn btn--primary btn--full-width" onclick="processCardPayment()">PAY NOW</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AGRODEALS</h4>
+                    <p>INDIA'S LARGEST AGRO MARKETPLACE CONNECTING FARMERS WITH CUSTOMERS</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h5>QUICK LINKS</h5>
+                    <ul>
+                        <li><a href="#" onclick="showHome()">HOME</a></li>
+                        <li><a href="#" onclick="showProducts()">PRODUCTS</a></li>
+                        <li><a href="#" onclick="showFarmers()">FARMERS</a></li>
+                        <li><a href="#" onclick="showOrders()">ORDERS</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>CATEGORIES</h5>
+                    <ul>
+                        <li><a href="#">FRESH VEGETABLES</a></li>
+                        <li><a href="#">FRESH FRUITS</a></li>
+                        <li><a href="#">ORGANIC PRODUCE</a></li>
+                        <li><a href="#">HERBS & SPICES</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>CONTACT US</h5>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +91-9876543210</li>
+                        <li><i class="fas fa-envelope"></i> SUPPORT@AGRODEALS.IN</li>
+                        <li><i class="fas fa-map-marker-alt"></i> NEW DELHI, INDIA</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AGRODEALS. ALL RIGHTS RESERVED.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
